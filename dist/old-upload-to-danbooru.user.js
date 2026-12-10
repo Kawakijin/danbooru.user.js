@@ -580,7 +580,7 @@ function initializeTwitter() {
     if (tweetPhoto.length === 1) {
       url = tweetPhoto.find('img, video').not('div[data-testid="previewInterstitial"] *').attr('src');
     }
-    if (url === undefined) {
+    if (url === undefined || url.startsWith("blob:")) {
       url = await toRef(el);
     };
 
