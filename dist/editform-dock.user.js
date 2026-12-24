@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Danbooru - Dock Edit Form
-// @author       hdk5, TypeA2
-// @version      20261207100231
+// @author       hdk5
+// @version      20261224225845
 // @namespace    https://github.com/hdk5/danbooru.user.js
 // @homepageURL  https://github.com/Kawakijin/danbooru.user.js
 // @updateURL    https://github.com/Kawakijin/danbooru.user.js/raw/refs/heads/master/dist/editform-dock.user.js
@@ -226,7 +226,7 @@ if ($('#c-posts #a-show').length) {
 
   const editSection = cPosts.find('#edit');
 
-  Danbooru.Post.open_edit_dialog = function () {
+  Danbooru.TagEditorDialog.prototype.open = function () {
     cPosts.detach();
 
     // Don't load right away in case of shit internet
